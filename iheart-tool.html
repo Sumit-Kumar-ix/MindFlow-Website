@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>I ❤️ Tool - All-in-One Free Tools</title>
+	<meta name="description" content="A collection of free, simple, and accessible online tools for everyday tasks. From calculators and converters to image editors and text utilities.">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "WebSite",
+		"name": "I ❤️ Tool",
+		"url": "https://example.com/",
+		"description": "A collection of free and easy-to-use online tools for various tasks."
+	}
+	</script>
+	<style>
+		:root {
+			--bg: #f4f7fa;
+			--text: #1a202c;
+			--muted: #718096;
+			--primary: #39C1F0;
+			--card-bg: #ffffff;
+			--card-text: #2d3748;
+			--shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+			--focus-ring: 0 0 0 3px rgba(57, 193, 240, 0.5);
+			--gradient: linear-gradient(90deg, #ff7e5f, #feb47b);
+		}
+		:root[data-theme="dark"] {
+			--bg: #071226;
+			--text: #e2e8f0;
+			--muted: #a0aec0;
+			--primary: #39C1F0;
+			--card-bg: #1a202c;
+			--card-text: #cbd5e0;
+			--shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+		}
+		* { box-sizing: border-box; margin: 0; padding: 0; }
+		html { scroll-behavior: smooth; }
+		body { font-family: 'Poppins', sans-serif; background-color: var(--bg); color: var(--text); transition: background-color 0.3s ease, color 0.3s ease; line-height: 1.6; }
+		:focus-visible { outline: var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
+		.hidden { display: none !important; }
+		.navbar { background-color: #39C1F0; padding: 0.75rem 1.5rem; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 1000; box-shadow: var(--shadow); gap: 1rem; }
+		.logo { font-size: 1.5rem; font-weight: 700; color: white; text-decoration: none; flex-shrink: 0; }
+		.logo .heart { color: #ff4757; }
+		.search-container { flex-grow: 1; display: flex; justify-content: center; max-width: 500px; }
+		.search-bar { width: 100%; display: flex; }
+		#searchInput { width: 100%; padding: 0.6rem 1rem; border: 1px solid rgba(255,255,255,0.4); border-radius: 2rem 0 0 2rem; border-right: none; font-size: 1rem; color: var(--text); background: var(--card-bg); }
+		#searchInput:focus { outline: none; box-shadow: var(--focus-ring); }
+		#searchBtn { padding: 0.6rem 1rem; border: 1px solid rgba(255,255,255,0.4); border-left: none; background: white; border-radius: 0 2rem 2rem 0; cursor: pointer; color: #39C1F0; }
+		.nav-actions { display: flex; align-items: center; gap: 1rem; }
+		#themeToggle { background-color: #0d96c5; width: 60px; height: 30px; border-radius: 15px; cursor: pointer; display: flex; align-items: center; padding: 3px; position: relative; border: 1px solid rgba(255, 255, 255, 0.3); -webkit-tap-highlight-color: transparent; }
+		#toggleInner { width: 24px; height: 24px; background-color: #f4f7fa; border-radius: 50%; position: absolute; transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55); display: flex; align-items: center; justify-content: center; left: 3px; }
+		#toggleInner .fa-sun { color: #f39c12; }
+		#toggleInner .fa-moon { color: #4a5568; }
+		html[data-theme="dark"] #toggleInner { transform: translateX(30px); }
+		html[data-theme="dark"] .fa-sun { display: none; }
+		html[data-theme="light"] .fa-moon { display: none; }
+		#hamburger { background: none; border: none; cursor: pointer; font-size: 1.75rem; color: white; padding: 0.25rem; display: flex; align-items: center; }
+		#panelOverlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); z-index: 1010; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0s 0.3s; }
+		#panelOverlay.open { opacity: 1; visibility: visible; transition: opacity 0.3s ease; }
+		.side-panel { position: fixed; top: 0; right: 0; width: 300px; max-width: 90%; height: 100%; background-color: var(--card-bg); color: var(--card-text); box-shadow: -2px 0 8px rgba(0,0,0,0.15); transform: translateX(100%); transition: transform 0.3s ease-out; z-index: 1020; padding: 1.5rem; display: flex; flex-direction: column; }
+		#panelOverlay.open .side-panel { transform: translateX(0); }
+		.panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+		#panel-title { font-size: 1.2rem; font-weight: 600; }
+		#panelClose { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted); }
+		.panel-section h3 { font-size: 0.9rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; border-bottom: 1px solid var(--bg); padding-bottom: 0.5rem; }
+		.panel-links a { display: block; color: var(--text); text-decoration: none; padding: 0.75rem; font-weight: 600; border-radius: 4px; margin-left: -0.75rem; }
+		.panel-links a:hover, .panel-links a:focus { background-color: var(--bg); outline: none; }
+		.panel-contact-us { margin-top: auto; }
+		.heading-section { text-align: center; padding: 4rem 1.5rem 3rem; }
+		.heading-section h1 { font-size: 2.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
+		.heading-section p { font-size: 1.25rem; color: var(--muted); }
+		#toolsGrid { display: grid; gap: 1.5rem; padding: 0 1.5rem 4rem; grid-template-columns: repeat(3, 1fr); }
+		#noResults { text-align: center; font-size: 1.2rem; color: var(--muted); padding: 2rem; grid-column: 1 / -1; }
+		.tool-card { background-color: var(--card-bg); color: var(--card-text); border-radius: 12px; padding: 1.5rem; text-align: center; box-shadow: var(--shadow); transition: transform 0.2s ease, box-shadow 0.2s ease; text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; }
+		.tool-card:hover, .tool-card:focus-within { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+		:root[data-theme="dark"] .tool-card:hover, :root[data-theme="dark"] .tool-card:focus-within { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.25), 0 4px 6px -2px rgba(0, 0, 0, 0.1); }
+		.tool-icon { font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem; }
+		.tool-card h2 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+		.tool-card p { font-size: 0.9rem; color: var(--muted); flex-grow: 1; margin-bottom: 1rem; }
+		.open-tool-btn { background: var(--gradient); color: white; border: none; padding: 0.6rem 1rem; border-radius: 2rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; transition: transform 0.2s; }
+		.open-tool-btn:hover { transform: scale(1.05); }
+		#modalOverlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6); z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 1rem; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0s 0.3s; }
+		#modalOverlay.open { opacity: 1; visibility: visible; transition: opacity 0.3s ease; }
+		.modal-content { background-color: var(--card-bg); color: var(--card-text); border-radius: 12px; padding: 2rem; width: 100%; max-width: 60%; max-height: 80vh; overflow-y: auto; position: relative; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04); transform: scale(0.95); transition: transform 0.3s ease; }
+		#modalOverlay.open .modal-content { transform: scale(1); }
+		#modalClose { position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted); }
+		.modal-header h2 { margin-bottom: 1.5rem; font-size: 1.5rem; }
+		.tool-interface .form-group { margin-bottom: 1rem; }
+		.tool-interface label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+		.tool-interface input[type="text"], .tool-interface input[type="url"], .tool-interface textarea { width: 100%; padding: 0.75rem; border: 1px solid var(--muted); background-color: var(--bg); color: var(--text); border-radius: 8px; font-family: inherit; }
+		.tool-interface .action-btn { background: var(--primary); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 2rem; font-weight: 600; cursor: pointer; }
+		.tool-interface .download-btn { background: var(--gradient); }
+		.upload-area { border: 2px dashed var(--muted); border-radius: 8px; padding: 2rem; text-align: center; background-color: var(--bg); cursor: pointer; transition: border-color 0.2s; }
+		.upload-area.drag-over { border-color: var(--primary); background-color: var(--card-bg); }
+		.upload-area p { color: var(--muted); }
+		#imagePreviewContainer { margin-top: 1rem; text-align: center; }
+		#imagePreview { max-width: 100%; max-height: 200px; border-radius: 8px; }
+		.success-message { color: var(--primary); font-weight: 600; margin-top: 1rem; }
+		.footer { text-align: center; padding: 2rem 1.5rem; background-color: var(--card-bg); margin-top: 2rem; color: var(--muted); border-top: 1px solid var(--bg); }
+		.ad-gap { height: 10cm; }
+		@media (max-width: 1024px) {
+			#toolsGrid { grid-template-columns: repeat(3, 1fr); }
+			.modal-content { max-width: 80%; }
+		}
+		@media (max-width: 600px) {
+			#toolsGrid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+			.navbar { padding: 0.75rem 1rem; }
+			.search-container { display: none; }
+			.heading-section { padding: 2rem 1rem; }
+			.heading-section h1 { font-size: 1.8rem; }
+			.heading-section p { font-size: 1rem; }
+			.modal-content { max-width: 95%; }
+		}
+	</style>
+</head>
+<body>
+	<header class="navbar" id="navbar">
+		<a href="#" class="logo">I <span class="heart">❤️</span> Tool</a>
+		<div class="search-container">
+			<form class="search-bar" role="search">
+				<input type="search" id="searchInput" placeholder="Search for a tool..." aria-label="Search for a tool">
+				<button type="button" id="searchBtn" aria-label="Search"><i class="fas fa-search"></i></button>
+			</form>
+		</div>
+		<div class="nav-actions">
+			<button id="themeToggle" role="switch" aria-pressed="false" aria-label="Toggle theme">
+				<div id="toggleInner">
+					<i class="fas fa-sun"></i>
+					<i class="fas fa-moon"></i>
+				</div>
+			</button>
+			<button id="hamburger" aria-label="Open menu" aria-controls="panelOverlay" aria-expanded="false">
+				<i class="fas fa-bars"></i>
+			</button>
+		</div>
+	</header>
+	<div id="panelOverlay" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+		<div class="side-panel">
+			<header class="panel-header">
+				<h2 id="panel-title">Menu</h2>
+				<button id="panelClose" aria-label="Close menu"><i class="fas fa-times"></i></button>
+			</header>
+			<div class="panel-section">
+				<h3>Settings</h3>
+				<nav class="panel-links">
+					<a href="#">Sign in / Sign up</a>
+					<a href="#">Privacy Policy</a>
+					<a href="#">About Us</a>
+				</nav>
+			</div>
+			<div class="panel-section panel-contact-us">
+				<h3>Contact With Us</h3>
+				<nav class="panel-links">
+					<a href="mailto:dhuriyasumit555@gmail.com">dhuriyasumit555@gmail.com</a>
+				</nav>
+			</div>
+		</div>
+	</div>
+	<main>
+		<section class="heading-section">
+			<h1>Whatever you need, it’s here</h1>
+			<p>You have a buddy who cares for you</p>
+		</section>
+		<section class="tools-section">
+			<div id="toolsGrid"></div>
+			<p id="noResults" class="hidden">No results found</p>
+		</section>
+	</main>
+	<div id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+		<div class="modal-content">
+			<button id="modalClose" aria-label="Close tool"><i class="fas fa-times"></i></button>
+			<header class="modal-header">
+				<h2 id="modalTitle">Tool Title</h2>
+			</header>
+			<div id="modalBody" class="tool-interface"></div>
+		</div>
+	</div>
+	<div class="ad-gap" aria-hidden="true"></div>
+	<footer class="footer">
+		<p>&copy; 2025 I ❤️ Tool. All Rights Reserved.</p>
+	</footer>
+	<script>
+	document.addEventListener('DOMContentLoaded', () => {
+		const themeToggle = document.getElementById('themeToggle');
+		const searchInput = document.getElementById('searchInput');
+		const searchBtn = document.getElementById('searchBtn');
+		const toolsGrid = document.getElementById('toolsGrid');
+		const noResults = document.getElementById('noResults');
+		const hamburgerBtn = document.getElementById('hamburger');
+		const panelOverlay = document.getElementById('panelOverlay');
+		const panelCloseBtn = document.getElementById('panelClose');
+		const modalOverlay = document.getElementById('modalOverlay');
+		const modalCloseBtn = document.getElementById('modalClose');
+		const modalTitle = document.getElementById('modalTitle');
+		const modalBody = document.getElementById('modalBody');
+		let lastFocusedElement = null;
+		const tools = [
+			{ name: 'Word & Character Counter', desc: 'Count words, characters, and sentences.', icon: 'fas fa-file-word', type: 'non-download' },
+			{ name: 'Text to Speech', desc: 'Convert written text into audio.', icon: 'fas fa-volume-high', type: 'input-based' },
+			{ name: 'Speech to Text', desc: 'Transcribe spoken words into text.', icon: 'fas fa-microphone', type: 'non-download' },
+			{ name: 'Random Number Generator', desc: 'Generate random numbers in a range.', icon: 'fas fa-dice', type: 'input-based' },
+			{ name: 'Meta Tag Generator', desc: 'Create SEO-friendly meta tags.', icon: 'fas fa-code', type: 'input-based' },
+			{ name: 'Color Code Generator', desc: 'Generate HEX, RGB, and HSL color codes.', icon: 'fas fa-palette', type: 'input-based' },
+			{ name: 'Percentage Calculator', desc: 'Easily calculate percentages for any amount.', icon: 'fas fa-percent', type: 'input-based' },
+			{ name: 'Age Calculator', desc: 'Find your exact age in years and days.', icon: 'fas fa-calendar-days', type: 'input-based' },
+			{ name: 'GST Calculator', desc: 'Calculate Goods and Services Tax.', icon: 'fas fa-indian-rupee-sign', type: 'input-based' },
+			{ name: 'PayPal Fee Calculator', desc: 'Determine PayPal fees for transactions.', icon: 'fa-brands fa-paypal', type: 'input-based' },
+			{ name: 'Loan EMI Calculator', desc: 'Calculate your Equated Monthly Installment.', icon: 'fas fa-hand-holding-dollar', type: 'input-based' },
+			{ name: 'Daily Quotes Generator', desc: 'Get a dose of daily inspiration.', icon: 'fas fa-quote-left', type: 'non-download' },
+			{ name: 'QR Code Generator', desc: 'Create QR codes for URLs, text, and more.', icon: 'fas fa-qrcode', type: 'input-based-download' },
+			{ name: 'Barcode Generator', desc: 'Generate various types of barcodes.', icon: 'fas fa-barcode', type: 'input-based-download' },
+			{ name: 'Image Compressor', desc: 'Reduce image file size without losing quality.', icon: 'fas fa-compress', type: 'upload-based' },
+			{ name: 'Image Resizer', desc: 'Change the dimensions of your images easily.', icon: 'fas fa-crop-simple', type: 'upload-based' },
+			{ name: 'JPG to PNG Converter', desc: 'Convert JPG images to PNG with transparency.', icon: 'fas fa-image', type: 'upload-based' },
+			{ name: 'PNG to JPG Converter', desc: 'Convert PNG images to JPG format.', icon: 'fas fa-image', type: 'upload-based' },
+			{ name: 'Add Watermark to Image', desc: 'Protect your images with a custom watermark.', icon: 'fas fa-droplet', type: 'upload-based' },
+			{ name: 'MP3 Cutter', desc: 'Trim and cut audio files to your desired length.', icon: 'fas fa-scissors', type: 'upload-based' },
+			{ name: 'Video to GIF Converter', desc: 'Turn short video clips into animated GIFs.', icon: 'fas fa-video', type: 'upload-based' },
+			{ name: 'Profile Picture Resizer', desc: 'Perfectly size your photo for social media.', icon: 'fas fa-user-circle', type: 'upload-based' },
+			{ name: 'Workout Tracker', desc: 'Log your exercises, sets, and reps.', icon: 'fas fa-dumbbell', type: 'non-download' },
+			{ name: 'Meditation Timer with Logs', desc: 'Time your meditation sessions and keep logs.', icon: 'fas fa-spa', type: 'non-download' }
+		];
+		function generateToolCards() {
+			toolsGrid.innerHTML = '';
+			for (const tool of tools) {
+				const card = document.createElement('a');
+				card.href = '#';
+				card.className = 'tool-card';
+				card.dataset.name = tool.name;
+				card.dataset.type = tool.type;
+				card.setAttribute('aria-label', `Open ${tool.name}`);
+				const wrapper = document.createElement('div');
+				const icon = document.createElement('i');
+				icon.className = `${tool.icon} tool-icon`;
+				const title = document.createElement('h2');
+				title.textContent = tool.name;
+				const para = document.createElement('p');
+				para.textContent = tool.desc;
+				wrapper.appendChild(icon);
+				wrapper.appendChild(title);
+				wrapper.appendChild(para);
+				const btn = document.createElement('span');
+				btn.className = 'open-tool-btn';
+				btn.textContent = 'Open Tool';
+				card.appendChild(wrapper);
+				card.appendChild(btn);
+				toolsGrid.appendChild(card);
+			}
+		}
+		function applyTheme(theme) {
+			document.documentElement.setAttribute('data-theme', theme);
+			themeToggle.setAttribute('aria-pressed', theme === 'dark');
+			try { localStorage.setItem('ihearttool-theme', theme); } catch (_) {}
+		}
+		function toggleTheme() {
+			const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+			const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+			applyTheme(newTheme);
+		}
+		function performSearch() {
+			const query = searchInput.value.toLowerCase().trim();
+			const cards = toolsGrid.querySelectorAll('.tool-card');
+			let visibleCount = 0;
+			cards.forEach(card => {
+				const name = card.dataset.name.toLowerCase();
+				const isVisible = name.includes(query);
+				card.classList.toggle('hidden', !isVisible);
+				if (isVisible) visibleCount++;
+			});
+			noResults.classList.toggle('hidden', visibleCount > 0);
+		}
+		function handleSearchEnter(e) {
+			if (e.key === 'Enter') {
+				e.preventDefault();
+				const firstVisibleCard = toolsGrid.querySelector('.tool-card:not(.hidden)');
+				if (firstVisibleCard) firstVisibleCard.focus();
+			}
+		}
+		function openPanel() {
+			panelOverlay.classList.add('open');
+			hamburgerBtn.setAttribute('aria-expanded', 'true');
+			setTimeout(() => panelCloseBtn.focus(), 50);
+		}
+		function closePanel() {
+			panelOverlay.classList.remove('open');
+			hamburgerBtn.setAttribute('aria-expanded', 'false');
+			hamburgerBtn.focus();
+		}
+		function openModal(toolCard) {
+			lastFocusedElement = document.activeElement;
+			const toolName = toolCard.dataset.name;
+			const toolType = toolCard.dataset.type;
+			modalTitle.textContent = toolName;
+			modalBody.innerHTML = generateToolInterface(toolType);
+			modalOverlay.classList.add('open');
+			document.body.style.overflow = 'hidden';
+			setTimeout(() => modalCloseBtn.focus(), 50);
+			if (toolType.includes('upload')) setupUploadArea();
+		}
+		function closeModal() {
+			modalOverlay.classList.remove('open');
+			document.body.style.overflow = '';
+			if (lastFocusedElement) lastFocusedElement.focus();
+		}
+		function generateToolInterface(type) {
+			switch (type) {
+				case 'upload-based':
+					return `
+						<div id="uploadArea" class="upload-area" role="button" tabindex="0" aria-label="Upload a file">
+							<i class="fas fa-cloud-upload-alt" style="font-size: 2rem; color: var(--muted);"></i>
+							<p>Drag & drop a file here or <strong>click to browse</strong>.</p>
+							<input type="file" class="hidden" aria-hidden="true" />
+						</div>
+						<div id="imagePreviewContainer" class="hidden">
+							<img id="imagePreview" alt="Image preview">
+						</div>
+						<div class="success-message hidden">Upload successful!</div>
+						<div class="form-group" style="margin-top: 1rem;">
+							<label for="compressSlider">Compression (1-100%):</label>
+							<input type="range" id="compressSlider" min="1" max="100" value="80" style="width: 100%;">
+						</div>
+						<button class="action-btn download-btn"><i class="fas fa-download"></i> Download</button>
+					`;
+				case 'input-based-download':
+					return `
+						<div class="form-group">
+							<label for="toolInput">Enter Link or Text:</label>
+							<input type="url" id="toolInput" placeholder="https://example.com">
+						</div>
+						<button class="action-btn">Generate</button>
+						<button class="action-btn download-btn" style="margin-left: 0.5rem;"><i class="fas fa-download"></i> Download</button>
+					`;
+				case 'input-based':
+					return `
+						<div class="form-group">
+							<label for="toolInput">Input:</label>
+							<textarea id="toolInput" rows="4" placeholder="Enter text here..."></textarea>
+						</div>
+						<button class="action-btn">Process</button>
+					`;
+				case 'non-download':
+				default:
+					return `
+						<div class="form-group">
+							<label for="toolInput">Your Text:</label>
+							<textarea id="toolInput" rows="5"></textarea>
+						</div>
+						<div class="form-group">
+							<label for="toolOutput">Result:</label>
+							<textarea id="toolOutput" rows="3" readonly style="background-color: var(--bg);"></textarea>
+						</div>
+					`;
+			}
+		}
+		function setupUploadArea() {
+			const uploadArea = document.getElementById('uploadArea');
+			if (!uploadArea) return;
+			const fileInput = uploadArea.querySelector('input[type="file"]');
+			const previewContainer = document.getElementById('imagePreviewContainer');
+			const preview = document.getElementById('imagePreview');
+			const successMsg = modalBody.querySelector('.success-message');
+			const handleFile = (file) => {
+				if (!file) return;
+				if (!file.type.startsWith('image/')) { successMsg.textContent = 'Please upload an image file.'; successMsg.classList.remove('hidden'); return; }
+				const reader = new FileReader();
+				reader.onload = e => {
+					preview.src = e.target.result;
+					previewContainer.classList.remove('hidden');
+					successMsg.textContent = 'Upload successful!';
+					successMsg.classList.remove('hidden');
+				};
+				reader.readAsDataURL(file);
+			};
+			uploadArea.addEventListener('click', () => fileInput.click());
+			uploadArea.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); }});
+			uploadArea.addEventListener('dragover', (e) => { e.preventDefault(); uploadArea.classList.add('drag-over'); });
+			uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('drag-over'));
+			uploadArea.addEventListener('drop', (e) => { e.preventDefault(); uploadArea.classList.remove('drag-over'); if (e.dataTransfer.files.length) { handleFile(e.dataTransfer.files[0]); }});
+			fileInput.addEventListener('change', () => { if (fileInput.files.length) handleFile(fileInput.files[0]); });
+		}
+		themeToggle.addEventListener('click', toggleTheme);
+		themeToggle.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleTheme(); }});
+		searchInput.addEventListener('input', performSearch);
+		searchBtn.addEventListener('click', performSearch);
+		searchInput.addEventListener('keydown', handleSearchEnter);
+		hamburgerBtn.addEventListener('click', openPanel);
+		panelCloseBtn.addEventListener('click', closePanel);
+		panelOverlay.addEventListener('click', (e) => { if (e.target === panelOverlay) closePanel(); });
+		toolsGrid.addEventListener('click', (e) => { const toolCard = e.target.closest('.tool-card'); if (toolCard) { e.preventDefault(); openModal(toolCard); }});
+		modalCloseBtn.addEventListener('click', closeModal);
+		modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal(); });
+		document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (panelOverlay.classList.contains('open')) closePanel(); if (modalOverlay.classList.contains('open')) closeModal(); }});
+		const savedTheme = (function(){ try { return localStorage.getItem('ihearttool-theme') || 'light'; } catch (_) { return 'light'; }})();
+		applyTheme(savedTheme);
+		generateToolCards();
+	});
+	</script>
+</body>
+</html>
